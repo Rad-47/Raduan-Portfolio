@@ -60,16 +60,11 @@ export function Contact() {
             className={styles.panel}
             style={reduced ? undefined : { rotateX, rotateY }}
           >
-            <div className={styles.bg} aria-hidden="true">
-              <div className={styles.glow} />
-              <div className={styles.grid} />
-            </div>
-
             <span className={styles.eyebrow}>What&apos;s next?</span>
             <h2 id="contact-heading" className={styles.title}>
               Let&apos;s build something
               <br />
-              <em>people actually use.</em>
+              <em>people actually use</em>
             </h2>
             <p className={styles.lead}>
               Hiring for product, or have an idea worth shipping? My inbox is open.

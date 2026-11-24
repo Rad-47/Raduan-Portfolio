@@ -82,8 +82,8 @@ export function Footer() {
     <DoodleCrewFooter
       wordmark="RADUAN"
       brand="Raduan Rahman"
-      blurb="Software developer and product owner in Toronto. I build web, mobile and AI products people actually use."
-      tagline="Thanks for scrolling all the way down. Let's build something people actually use."
+      blurb="Software developer and product owner in Toronto. I build web, mobile and AI products, from first spec to the shipped build."
+      tagline="Thanks for scrolling all the way down. Got a product in mind? Let's talk."
       columns={COLUMNS}
       actions={ACTIONS}
       copyright={`© ${new Date().getFullYear()} Raduan Rahman. Designed and built in Toronto.`}

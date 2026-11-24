@@ -1,8 +1,7 @@
 /**
- * MarqueeDivider - animated keyword ticker between sections.
- * Uses the global Marquee component with mono-styled chips.
+ * MarqueeDivider - a still row of keywords between the hero and the
+ * profile, dot-separated. Wraps to a second centred line where it must.
  */
-import { Marquee } from "@/components/Marquee/Marquee";
 import styles from "./MarqueeDivider.module.css";
 
 const KEYWORDS = [
@@ -21,14 +20,13 @@ const KEYWORDS = [
 export function MarqueeDivider() {
   return (
     <section className={styles.section} aria-hidden="true">
-      <Marquee speedSeconds={42}>
-        {KEYWORDS.map((k, i) => (
-          <span key={`${k}-${i}`} className={styles.item}>
-            <span className={styles.label}>{k}</span>
-            <span className={styles.dot}>✦</span>
-          </span>
+      <ul className={styles.row}>
+        {KEYWORDS.map((k) => (
+          <li key={k} className={styles.label}>
+            {k}
+          </li>
         ))}
-      </Marquee>
+      </ul>
     </section>
   );
 }

@@ -22,8 +22,6 @@ export type Project = {
   /** Public live URL */
   url?: string;
   status: ProjectStatus;
-  /** Optional - omitted where the launch year isn't confirmed. */
-  year?: string | number;
   /** Two-color avatar gradient [from, to] */
   gradient: [string, string];
   /** Tech stack chips */
@@ -148,7 +146,6 @@ export const projects: Project[] = [
       "Browser-based custom QR generator with logo, color, and shape control. 14 QR types, free forever, no signup required.",
     url: "https://qrsnapp.com/",
     status: "live",
-    year: 2025,
     gradient: ["#10b981", "#059669"],
     stack: ["React", "Vite", "Canvas API", "Vercel"],
     bullets: [
@@ -169,7 +166,6 @@ export const projects: Project[] = [
       "Designer-themed countdown pages for weddings, trips, and life events. 10 themes, timezone-smart, shareable in 60 seconds.",
     url: "https://untilthe.day/",
     status: "live",
-    year: 2025,
     gradient: ["#f43f5e", "#fb923c"],
     stack: ["Next.js", "Tailwind", "PostgreSQL", "Vercel"],
     bullets: [
@@ -230,7 +226,6 @@ export const projects: Project[] = [
       "Installable PWA + native iOS/Android with a rule-based NLP engine that parses subscription emails across 300+ services.",
     url: "https://subcription-tracker-project.vercel.app/",
     status: "live",
-    year: 2025,
     gradient: ["#06b6d4", "#0ea5e9"],
     stack: ["React 18", "Vite", "Tailwind CSS", "Recharts", "Capacitor 6", "Vercel"],
     bullets: [
@@ -253,7 +248,6 @@ export const projects: Project[] = [
     description:
       "B2B SaaS for website health & uptime audits. Automated incident alerts, append-only audit log, sole PM and developer.",
     status: "in-development",
-    year: 2025,
     gradient: ["#f59e0b", "#ef4444"],
     stack: ["Next.js 14", "NestJS", "PostgreSQL", "Redis", "BullMQ", "Lighthouse", "Clerk", "Resend"],
     bullets: [
@@ -273,7 +267,6 @@ export const projects: Project[] = [
     description:
       "Mobile app for true road trip cost - fuel, tolls, EV charging, hotels - with freemium pricing on Stripe + RevenueCat.",
     status: "in-development",
-    year: 2025,
     gradient: ["#5e6ad2", "#8b5cf6"],
     stack: ["React Native", "Expo", "Express.js", "PostgreSQL", "Prisma", "Redis", "Google Maps API", "Stripe", "RevenueCat"],
     bullets: [

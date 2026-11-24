@@ -105,7 +105,7 @@
   transform: rotate(8deg) scale(1.06);
 }
 .dcf-brandname {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 19px;
   letter-spacing: -0.02em;
 }
@@ -126,10 +126,8 @@
   gap: 20px;
 }
 .dcf-coltitle {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   margin-bottom: 12px;
 }
 .dcf-col li {
@@ -139,7 +137,7 @@
   position: relative;
   display: inline-block;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 400;
   color: var(--dcf-soft);
   padding: 2px 0;
   transition: color 0.2s;
@@ -386,6 +384,9 @@
 .dcf-cta {
   position: relative;
   z-index: 3;
+  /* Paper backing: drifting doodles pass behind the closing line instead
+     of over it (they crowd it on phones). Soft top edge, no hard cut. */
+  background: linear-gradient(to bottom, transparent, var(--dcf-bg) 28px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -485,14 +486,14 @@
 }
 .dcf-socials .dcf-link {
   color: var(--dcf-ink);
-  font-weight: 700;
+  font-weight: 500;
 }
 .dcf-totop {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1.5px solid var(--dcf-ink);

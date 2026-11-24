@@ -139,10 +139,6 @@
   margin-right: var(--space-3);
 }
 
-.year {
-  margin-left: auto;
-}
-
 .title {
   margin: var(--space-2) 0 0;
   font-family: var(--font-serif);

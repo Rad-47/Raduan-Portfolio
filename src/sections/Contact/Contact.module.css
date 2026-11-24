@@ -19,38 +19,6 @@
   isolation: isolate;
 }
 
-/* Clipped background layer keeps the panel free of overflow:hidden
-   so translateZ children keep real 3D depth. */
-.bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  border-radius: inherit;
-}
-
-/* A single, low warm light from the top-right corner. */
-.glow {
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, oklch(0.4 0.03 80 / 0.55), transparent 65%);
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
-}
-
 .eyebrow {
   display: block;
   margin-bottom: var(--space-6);
@@ -169,7 +137,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--text-regular);
+  /* Shrinks on phones so the whole address fits beside "Copy". */
+  font-size: clamp(13px, 3.6vw, var(--text-regular));
 }
 
 .copyHint {

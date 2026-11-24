@@ -20,7 +20,7 @@ export function Education() {
           eyebrow="Education & certs"
           title={
             <>
-              Trained for both sides - <em>strategy and ship.</em>
+              Trained for both sides - <em>strategy and ship</em>
             </>
           }
         />

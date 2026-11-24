@@ -174,9 +174,6 @@ function ProjectTile({ project, index, featured, onOpen }: ProjectTileProps) {
               <span className={styles.category}>
                 {CATEGORY_BY_SLUG[project.slug] ?? "Project"}
               </span>
-              {project.year && (
-                <span className={styles.year}>{project.year}</span>
-              )}
             </div>
 
             <h3 className={styles.title}>{project.title}</h3>

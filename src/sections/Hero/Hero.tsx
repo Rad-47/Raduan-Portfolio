@@ -27,7 +27,7 @@ type Word = { text: string; isAccent?: boolean };
 const HEADLINE: Word[][] = [
   [{ text: "Raduan" }, { text: "Rahman" }, { text: "builds" }],
   [{ text: "products" }, { text: "people" }],
-  [{ text: "actually", isAccent: true }, { text: "use." }],
+  [{ text: "actually", isAccent: true }, { text: "use" }],
 ];
 
 const rise: Variants = {

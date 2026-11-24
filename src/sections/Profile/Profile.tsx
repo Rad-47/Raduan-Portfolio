@@ -64,7 +64,7 @@ export function Profile() {
           eyebrow="Developer profile"
           title={
             <>
-              From idea to working software, <em>in days.</em>
+              From idea to working software, <em>in days</em>
             </>
           }
         />

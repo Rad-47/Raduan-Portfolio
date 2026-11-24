@@ -1,18 +1,24 @@
 .section {
-  padding: var(--space-6) 0;
+  padding: var(--space-6) var(--gutter);
   border-bottom: 1px solid var(--border-primary);
 }
 
-.item {
-  display: inline-flex;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: var(--space-8);
-  padding-right: var(--space-8);
+  gap: var(--space-2) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .label {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-serif);
-  font-size: clamp(28px, 2vw + 16px, 44px);
+  font-size: clamp(22px, 1vw + 16px, 32px);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -20,10 +26,24 @@
   white-space: nowrap;
 }
 
-.dot {
+/* Green dot after each keyword but the last: a wrapped line can end on a
+   dot, but never starts with one. */
+.label:not(:last-child)::after {
+  content: "";
   width: 6px;
   height: 6px;
+  margin: 0 var(--space-6);
   border-radius: 50%;
   background: var(--accent);
-  font-size: 0;
+}
+
+/* Phones fit two per line, so dots would end every line like bullets. */
+@media (max-width: 600px) {
+  .row {
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .label:not(:last-child)::after {
+    content: none;
+  }
 }
