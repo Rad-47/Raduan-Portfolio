@@ -46,6 +46,9 @@
   --accent-hover: oklch(0.4 0.1 158);
   --accent-strong: oklch(0.4 0.1 158);
   --accent-soft: oklch(0.72 0.11 158);
+  /* Notebook texture: dot-grid paper and a green highlighter. */
+  --paper-dot: oklch(0.35 0.01 60 / 0.13);
+  --marker: oklch(0.72 0.11 158 / 0.32);
   --accent-bg: oklch(0.47 0.1 158 / 0.08);
   --accent-border: oklch(0.47 0.1 158 / 0.35);
 
@@ -63,6 +66,7 @@
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
     "SF Pro Display", "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), "SF Mono", Menlo, monospace;
+  --font-hand: var(--font-kalam), "Bradley Hand", cursive;
 
   /* Body sizes */
   --text-micro: 11px;
@@ -181,6 +185,30 @@ html {
    (unlike `hidden`) stops sideways scroll without breaking position: sticky. */
 body {
   overflow-x: clip;
+  /* Dot-grid paper. Cards and the film sit on top and hide it, so the dots
+     only show on the open page between them. */
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+/* Highlighter: a marker stroke under the lower half of a text link that
+   fills the whole line on hover. Background-size only, so no layout work. */
+.marker {
+  padding: 1px 4px;
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--marker), var(--marker));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 45%;
+  border-radius: 3px 8px 4px 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.marker:hover {
+  background-size: 100% 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

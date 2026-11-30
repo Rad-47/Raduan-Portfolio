@@ -161,14 +161,6 @@
 .mail {
   font-size: var(--text-regular);
   color: var(--on-ink);
-  text-decoration: underline;
-  text-decoration-color: oklch(1 0 0 / 0.35);
-  text-underline-offset: 6px;
-  transition: text-decoration-color var(--duration-base) var(--ease-out);
-}
-
-.mail:hover {
-  text-decoration-color: var(--on-ink);
 }
 
 .pill:focus-visible,

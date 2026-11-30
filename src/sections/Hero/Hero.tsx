@@ -128,7 +128,7 @@ export function Hero() {
                   →
                 </span>
               </a>
-              <a href="mailto:raduanridu2669@gmail.com" className={styles.mail}>
+              <a href="mailto:raduanridu2669@gmail.com" className={`${styles.mail} marker`}>
                 Get in touch
               </a>
             </motion.div>

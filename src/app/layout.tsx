@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif } from "next/font/google";
+import { Instrument_Serif, Kalam } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "@/styles/tokens.css";
@@ -12,6 +12,14 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+// Handwriting for small notebook-style labels only, never body text.
+const hand = Kalam({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-kalam",
   display: "swap",
 });
 
@@ -36,7 +44,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${hand.variable}`}>
       <body>
         <ScrollProgress />
         {children}

@@ -25,14 +25,16 @@
   text-align: center;
 }
 
+/* Handwritten margin note, like a label pencilled beside the heading. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  padding-top: 0.6em;
-  font-size: var(--text-small);
-  letter-spacing: 0.02em;
-  color: var(--text-tertiary);
+  padding-top: 0.4em;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--text-secondary);
 }
 
 .eyebrowLine {

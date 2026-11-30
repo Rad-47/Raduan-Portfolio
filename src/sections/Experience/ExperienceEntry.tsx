@@ -123,7 +123,7 @@ export function ExperienceEntry({ exp, onOpen }: ExperienceEntryProps) {
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.proofLink}
+                className={`${styles.proofLink} marker`}
               >
                 {l.label}
                 <span aria-hidden="true">↗</span>

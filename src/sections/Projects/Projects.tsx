@@ -103,7 +103,7 @@ export function Projects() {
           href="https://github.com/Rad-47"
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.more}
+          className={`${styles.more} marker`}
         >
           <span>More on GitHub</span>
           <span className={styles.moreArrow} aria-hidden="true">
