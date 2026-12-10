@@ -29,11 +29,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raduan-portfolio.vercel.app"),
-  title: "Raduan Rahman - Software Developer & Product Owner",
+  title: "Raduan Rahman - Web Developer & AI Solutions Strategist",
   description:
-    "Software developer and product owner in Toronto building web, mobile and AI products - from a 0→1 sports app to AI pipelines and internal platforms.",
+    "Web developer and AI solutions strategist in Toronto building web, mobile and AI products - from a 0→1 sports app to AI pipelines and internal platforms.",
   openGraph: {
-    title: "Raduan Rahman - Software Developer & Product Owner",
+    title: "Raduan Rahman - Web Developer & AI Solutions Strategist",
     description: "Building tools people actually use.",
     type: "website",
     locale: "en_CA",
