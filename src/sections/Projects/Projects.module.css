@@ -19,11 +19,6 @@
   }
 }
 
-.item,
-.itemFeatured {
-  transform-style: preserve-3d;
-}
-
 @media (min-width: 860px) {
   .itemFeatured {
     grid-column: 1 / -1;
