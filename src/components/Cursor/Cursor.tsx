@@ -1,96 +1,120 @@
 "use client";
 
 /**
- * Cursor - custom cursor for fine-pointer devices.
+ * Cursor - an ink pen for mouse and trackpad users. The nib's tip is the
+ * click point, and moving it leaves a line of green ink that dries up.
  *
- * Two layers:
- *   1. A precise dot that sits exactly on the pointer
- *   2. A larger soft ring that lerps toward the pointer for a trailing feel
- *
- * The ring scales up and brightens when hovering interactive elements
- * (anchors, buttons, inputs, [data-cursor]). On touch and reduced-motion
- * devices the cursor is suppressed and the system pointer remains.
+ * Off for touch and reduced motion, where the system pointer stays.
  */
 import { useEffect, useRef, useState } from "react";
 import styles from "./Cursor.module.css";
 
+const HOVER_SELECTOR = "a, button, [role='button'], input, textarea, select, label";
+const DRY_MS = 600;
+const MAX_WIDTH = 5;
+
+type InkPoint = { x: number; y: number; at: number };
+
+/** Draws the trail, thick at the nib and thinning to nothing. */
+function drawInk(ctx: CanvasRenderingContext2D, ink: InkPoint[], now: number) {
+  for (let i = 1; i < ink.length; i++) {
+    const [a, b] = [ink[i - 1], ink[i]];
+    const c = ink[i + 1] ?? b;
+    ctx.lineWidth = MAX_WIDTH * Math.max(0, 1 - (now - b.at) / DRY_MS);
+    ctx.beginPath();
+    ctx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+    ctx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+    ctx.stroke();
+  }
+}
+
 export function Cursor() {
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
+  const penRef = useRef<HTMLDivElement>(null);
+  const inkRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    if (reduced || coarse) return;
-    setEnabled(true);
+    setEnabled(!reduced && !coarse);
   }, []);
 
   useEffect(() => {
-    if (!enabled) return;
-    const ring = ringRef.current;
-    const dot = dotRef.current;
-    if (!ring || !dot) return;
+    const pen = penRef.current;
+    const canvas = inkRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!enabled || !pen || !canvas || !ctx) return;
 
-    const target = { x: -100, y: -100 };
-    const ringPos = { x: -100, y: -100 };
+    const root = document.documentElement;
+    let ink: InkPoint[] = [];
     let raf = 0;
-    let active = false;
 
-    const HOVER_SELECTOR = "a, button, [role='button'], input, textarea, select, label, [data-cursor='hover']";
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      // Resizing a canvas resets its state, so the brush is set up here.
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = getComputedStyle(canvas).color;
+    };
+
+    // Runs only while there is wet ink.
+    const tick = (now: number) => {
+      ink = ink.filter((p) => now - p.at < DRY_MS);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      drawInk(ctx, ink, now);
+      raf = ink.length ? requestAnimationFrame(tick) : 0;
+    };
 
     const onMove = (e: PointerEvent) => {
-      target.x = e.clientX;
-      target.y = e.clientY;
-      if (!active) {
-        active = true;
-        ring.classList.add(styles.visible);
-        dot.classList.add(styles.visible);
-      }
-      const t = e.target as Element | null;
-      const isHover = !!(t && t.closest && t.closest(HOVER_SELECTOR));
-      ring.classList.toggle(styles.hover, isHover);
+      if (e.pointerType === "touch") return;
+      pen.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      pen.classList.add(styles.visible);
+      pen.classList.toggle(styles.hover, e.target instanceof Element && !!e.target.closest(HOVER_SELECTOR));
+      ink.push({ x: e.clientX, y: e.clientY, at: performance.now() });
+      raf ||= requestAnimationFrame(tick);
     };
     const onLeave = () => {
-      active = false;
-      ring.classList.remove(styles.visible);
-      dot.classList.remove(styles.visible);
+      pen.classList.remove(styles.visible);
+      // So the line doesn't jump across to wherever the mouse comes back.
+      ink = [];
     };
-    const onDown = () => ring.classList.add(styles.down);
-    const onUp = () => ring.classList.remove(styles.down);
+    const onDown = () => pen.classList.add(styles.down);
+    const onUp = () => pen.classList.remove(styles.down);
 
-    const tick = () => {
-      ringPos.x += (target.x - ringPos.x) * 0.18;
-      ringPos.y += (target.y - ringPos.y) * 0.18;
-      ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%)`;
-      dot.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(tick);
-    };
-
+    resize();
+    window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
-    raf = requestAnimationFrame(tick);
-
-    document.documentElement.classList.add("cursor-active");
+    root.addEventListener("pointerleave", onLeave);
+    root.classList.add("cursor-active");
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
-      document.documentElement.classList.remove("cursor-active");
+      root.removeEventListener("pointerleave", onLeave);
+      root.classList.remove("cursor-active");
     };
   }, [enabled]);
 
   if (!enabled) return null;
   return (
     <>
-      <div ref={ringRef} className={styles.ring} aria-hidden="true" />
-      <div ref={dotRef} className={styles.dot} aria-hidden="true" />
+      <canvas ref={inkRef} className={styles.ink} aria-hidden="true" />
+      <div ref={penRef} className={styles.pen} aria-hidden="true">
+        <svg className={styles.drawing} width="46" height="46" viewBox="0 0 46 46">
+          <path className={styles.barrel} d="M9 18 18 9 37 28Q42 37 38 38 37 42 28 37Z" />
+          <path className={styles.band} d="M12 21 21 12 24 15 15 24Z" />
+          <path className={styles.nib} d="M0 0 4 13 9 18 18 9 13 4Z" />
+          <path className={styles.slit} d="M0 0 8 8" />
+          <circle className={styles.hole} cx="9" cy="9" r="1.7" />
+        </svg>
+      </div>
     </>
   );
 }

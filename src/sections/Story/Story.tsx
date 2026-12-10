@@ -47,14 +47,14 @@ const CHAPTERS = [
 ];
 
 /** Scroll beats, as fractions of the track: rest on a panel, then slide. */
-const PAN_STOPS = [0.13, 0.24, 0.39, 0.5, 0.65, 0.76];
+const PAN_STOPS = [0.13, 0.27, 0.42, 0.56, 0.71, 0.85];
 const PAN_TO = ["0%", "-100%", "-100%", "-200%", "-200%", "-300%"];
 /** Per panel: [he starts walking on, he has arrived, he changes pose]. */
 const BEATS = [
   [-1, -0.5, 0.06],
-  [0.15, 0.26, 0.32],
-  [0.41, 0.52, 0.58],
-  [0.67, 0.8, 0.88],
+  [0.15, 0.29, 0.35],
+  [0.44, 0.58, 0.64],
+  [0.73, 0.87, 0.93],
 ];
 
 export function Story() {
@@ -79,6 +79,11 @@ export function Story() {
             <>
               From mechanical to <em>software and AI</em>
             </>
+          }
+          subtitle={
+            <a href="#profile" className="marker">
+              In a hurry? Skip to my profile <span aria-hidden="true">↓</span>
+            </a>
           }
         />
       </Container>
