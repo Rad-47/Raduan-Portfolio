@@ -10,6 +10,7 @@ import { Profile } from "@/sections/Profile/Profile";
 import { Experience } from "@/sections/Experience/Experience";
 import { Projects } from "@/sections/Projects/Projects";
 import { Skills } from "@/sections/Skills/Skills";
+import { Story } from "@/sections/Story/Story";
 import { Education } from "@/sections/Education/Education";
 import { Contact } from "@/sections/Contact/Contact";
 
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <MarqueeDivider />
         <Profile />
+        <Story />
         <Experience />
         <Projects />
         <Skills />
