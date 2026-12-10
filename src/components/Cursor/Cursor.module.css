@@ -1,55 +1,81 @@
 /* The body-wide cursor:none rule lives in tokens.css under .cursor-active
    so it can target globally without triggering CSS Modules' pure-selector rule. */
 
-.ring,
-.dot {
+.ink,
+.pen {
   position: fixed;
   top: 0;
   left: 0;
   pointer-events: none;
   z-index: 9999;
+}
+
+.ink {
+  width: 100vw;
+  height: 100vh;
+  /* Read by the canvas. A mid green, so it shows on paper and on ink. */
+  color: oklch(0.6 0.12 158);
+}
+
+.pen {
   opacity: 0;
-  transition: opacity 200ms var(--ease-apple);
-  will-change: transform, width, height, background;
-  mix-blend-mode: difference;
+  transition: opacity 150ms var(--ease-out);
+  will-change: transform;
 }
 
-.ring {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
-  transition:
-    opacity 200ms var(--ease-apple),
-    width 220ms var(--ease-apple),
-    height 220ms var(--ease-apple),
-    background-color 220ms var(--ease-apple),
-    border-color 220ms var(--ease-apple);
-}
-
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  transition: opacity 150ms var(--ease-apple);
-}
-
-.visible {
+.pen.visible {
   opacity: 1;
 }
 
-/* Over interactive elements: ring expands and fills with soft white,
-   dot dims (the ring is the focus). */
-.ring.hover {
-  width: 56px;
-  height: 56px;
-  background: rgba(255, 255, 255, 0.10);
-  border-color: rgba(255, 255, 255, 0.55);
+/* Pivots on the tip, so the click point never moves. */
+.drawing {
+  display: block;
+  overflow: visible;
+  transform-origin: 0 0;
+  transition: transform 200ms var(--ease-out);
 }
 
-.ring.down {
-  width: 22px;
-  height: 22px;
-  background: rgba(255, 255, 255, 0.18);
+.barrel {
+  fill: var(--ink);
+  /* A paper edge keeps the dark pen visible on dark sections. */
+  stroke: var(--on-ink);
+  stroke-width: 1.4;
+  transition: fill 200ms var(--ease-out);
+}
+
+.band {
+  fill: var(--accent);
+  transition: fill 200ms var(--ease-out);
+}
+
+.nib {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.slit {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.hole {
+  fill: var(--ink);
+}
+
+.hover .drawing {
+  transform: rotate(-14deg);
+}
+
+.hover .barrel {
+  fill: var(--accent);
+}
+
+.hover .band {
+  fill: var(--accent-soft);
+}
+
+.down .drawing {
+  transform: rotate(-14deg) scale(0.86);
 }
