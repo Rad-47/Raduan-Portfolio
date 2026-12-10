@@ -15,7 +15,8 @@
   color: var(--on-ink);
   background: var(--ink);
   box-shadow: 0 50px 100px -50px oklch(0.2 0.01 60 / 0.6);
-  transform-style: preserve-3d;
+  /* Tilts as one flat sheet: translateZ on the rows inside made Chrome 158
+     hit-test them far from where they're drawn, killing every tap. */
   isolation: isolate;
 }
 
@@ -24,7 +25,6 @@
   margin-bottom: var(--space-6);
   font-size: var(--text-small);
   color: var(--on-ink-muted);
-  transform: translateZ(30px);
 }
 
 .title {
@@ -35,7 +35,6 @@
   line-height: 0.98;
   letter-spacing: -0.02em;
   color: var(--on-ink);
-  transform: translateZ(60px);
 }
 
 .title em {
@@ -49,7 +48,6 @@
   font-size: var(--text-large);
   line-height: var(--leading-relaxed);
   color: var(--on-ink-muted);
-  transform: translateZ(30px);
 }
 
 .actions {
@@ -57,7 +55,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-10);
-  transform: translateZ(50px);
 }
 
 .primary,
@@ -94,8 +91,7 @@
 }
 
 .primary:focus-visible,
-.secondary:focus-visible,
-.copy:focus-visible {
+.secondary:focus-visible {
   outline: 2px solid var(--accent-soft);
   outline-offset: 3px;
 }
@@ -109,43 +105,4 @@
   margin-top: var(--space-16);
   padding-top: var(--space-6);
   border-top: 1px solid oklch(1 0 0 / 0.12);
-  transform: translateZ(20px);
-}
-
-.copy {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: 8px 8px 8px 16px;
-  max-width: 100%;
-  font: inherit;
-  color: var(--on-ink-muted);
-  background: transparent;
-  border: 1px solid oklch(1 0 0 / 0.16);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: border-color var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out);
-}
-
-.copy:hover {
-  color: var(--on-ink);
-  border-color: oklch(1 0 0 / 0.4);
-}
-
-.copyEmail {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  /* Shrinks on phones so the whole address fits beside "Copy". */
-  font-size: clamp(13px, 3.6vw, var(--text-regular));
-}
-
-.copyHint {
-  flex-shrink: 0;
-  padding: 4px 12px;
-  font-size: var(--text-mini);
-  color: var(--ink);
-  background: var(--on-ink);
-  border-radius: var(--radius-full);
 }

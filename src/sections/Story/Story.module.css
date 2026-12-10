@@ -1,0 +1,159 @@
+.section {
+  position: relative;
+  padding: var(--section-gap) 0 0;
+  /* Holds the panels waiting off to the right; `clip`, unlike `hidden`,
+     leaves the sticky frame alone. */
+  overflow-x: clip;
+}
+
+/* ─── The scroll track. Panels are sized so a whole 16:9 picture plus its
+   story always fits the screen: nothing is cropped or covered. The frame
+   sticks mid-screen while the page scrolls through it. ─── */
+.track {
+  --strip: 128px;
+  --w: min(
+    100vw - 32px,
+    (100svh - var(--header-height) - 32px - var(--strip)) * 16 / 9
+  );
+  --h: calc(var(--w) * 9 / 16 + var(--strip));
+  height: calc(var(--h) + 430svh);
+}
+
+.frame {
+  position: sticky;
+  top: calc((100svh + var(--header-height) - var(--h)) / 2);
+  width: var(--w);
+  height: var(--h);
+  margin: 0 auto;
+}
+
+.world {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+
+.panel {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 0 10px;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 6px;
+  /* A shadow, not a border: a border would eat into the picture. */
+  box-shadow: 0 0 0 2.5px var(--ink);
+}
+
+/* Ink spreading outward (--drawn 0 to 1). */
+.ink {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 65%,
+    #000 calc(var(--drawn, 1) * 135% - 35%),
+    transparent calc(var(--drawn, 1) * 135%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 65%,
+    #000 calc(var(--drawn, 1) * 135% - 35%),
+    transparent calc(var(--drawn, 1) * 135%)
+  );
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.28fr) 1fr;
+  column-gap: clamp(20px, 3vw, 48px);
+  padding: 18px 4px 0;
+  color: var(--text-primary);
+  /* Blank until its panel arrives. */
+  opacity: calc(var(--drawn, 1) * 3 - 1);
+}
+
+.place {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.title {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .track {
+    --strip: 216px;
+    --w: 100vw;
+  }
+
+  .caption {
+    display: block;
+    padding-top: 16px;
+  }
+
+  .title {
+    margin-bottom: 6px;
+  }
+}
+
+/* ─── Reduced motion: an ordinary stack of drawn panels ─── */
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .frame {
+    height: auto;
+  }
+
+  .frame {
+    position: relative;
+    top: 0;
+  }
+
+  .world {
+    flex-direction: column;
+    gap: var(--space-10);
+    height: auto;
+    transform: none !important;
+  }
+
+  .panel {
+    flex-basis: auto;
+    --drawn: 1 !important;
+  }
+
+  /* One still pose per panel. */
+  .layer {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .nextPose {
+    display: none;
+  }
+}

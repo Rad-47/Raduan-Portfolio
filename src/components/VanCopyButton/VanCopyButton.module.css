@@ -1,0 +1,322 @@
+.button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 8px 8px 8px 16px;
+  overflow: hidden;
+  font: inherit;
+  color: var(--on-ink-muted);
+  background: transparent;
+  border: 1px solid oklch(1 0 0 / 0.16);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+.button:hover {
+  color: var(--on-ink);
+  border-color: oklch(1 0 0 / 0.4);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+.button[data-phase="done"] {
+  color: var(--on-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Labels fade but keep their space, so the pill never changes size. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.button:not([data-phase="idle"]) .label {
+  opacity: 0;
+}
+
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Shrinks on phones so the whole address fits beside "Copy". */
+  font-size: clamp(13px, 3.6vw, var(--text-regular));
+}
+
+.hint {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  font-size: var(--text-mini);
+  color: var(--ink);
+  background: var(--on-ink);
+  border-radius: var(--radius-full);
+}
+
+.done {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-regular);
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.button[data-phase="done"] .done {
+  opacity: 1;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ─── The van ─── */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.road {
+  stroke: oklch(1 0 0 / 0.18);
+}
+
+.shell,
+.rim {
+  fill: var(--on-ink);
+}
+
+.stripe {
+  fill: var(--accent);
+}
+
+.glass,
+.name {
+  fill: var(--ink);
+}
+
+.name {
+  font: 700 5px var(--font-sans);
+}
+
+.bay {
+  fill: oklch(0.12 0.01 60);
+}
+
+.lamp {
+  fill: oklch(0.87 0.1 80);
+}
+
+.beamNear,
+.beamFar {
+  stop-color: oklch(0.87 0.1 80);
+  stop-opacity: 0.45;
+}
+
+.beamFar {
+  stop-opacity: 0;
+}
+
+/* Lighter than the card, which is ink too. */
+.tyre {
+  fill: oklch(0.34 0.01 60);
+}
+
+.spokes {
+  stroke: oklch(0.34 0.01 60);
+}
+
+.speed {
+  stroke: var(--on-ink);
+  stroke-linecap: round;
+}
+
+.shutter rect {
+  fill: oklch(0.83 0.02 85);
+}
+
+.shutter path {
+  stroke: oklch(0.68 0.02 85);
+}
+
+.letter rect {
+  fill: var(--on-ink);
+  stroke: var(--ink);
+}
+
+.letter path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+/* ─── One 2.2s timeline. Every part shares its length, so the beats below
+   line up by percentage: arrive 0-34, load 36-71, leave 74-100. The global
+   reduced-motion rule shortens it to nothing, which skips to "copied". ─── */
+.drive,
+.wheel,
+.body,
+.shutter,
+.letter,
+.speed {
+  animation: 2.2s both;
+}
+
+.drive {
+  animation-name: drive;
+}
+
+.wheel {
+  animation-name: wheel;
+}
+
+.body {
+  transform-origin: 77.5px 34.5px;
+  animation-name: body;
+}
+
+.shutter {
+  transform-origin: 0 8px;
+  animation-name: shutter;
+}
+
+.letter {
+  animation-name: letter;
+}
+
+.speed {
+  animation-name: speed;
+}
+
+@keyframes drive {
+  0% {
+    transform: translate(-130px, 3.5px);
+    animation-timing-function: cubic-bezier(0.24, 0.62, 0.3, 1);
+  }
+
+  34%,
+  74% {
+    transform: translate(50px, 3.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.74, 0.52);
+  }
+
+  100% {
+    transform: translate(350px, 3.5px);
+  }
+}
+
+/* 7.64deg per unit of travel (360 / wheel circumference) and the same easing
+   as `drive`, so the wheels never slip. */
+@keyframes wheel {
+  0% {
+    transform: rotate(-993deg);
+    animation-timing-function: cubic-bezier(0.24, 0.62, 0.3, 1);
+  }
+
+  34%,
+  74% {
+    transform: rotate(382deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.74, 0.52);
+  }
+
+  100% {
+    transform: rotate(2674deg);
+  }
+}
+
+/* Nose dips on braking, springs take the letter, back squats on leaving. */
+@keyframes body {
+  0%,
+  22%,
+  40%,
+  57%,
+  66%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  30% {
+    transform: translateY(0) rotate(1.8deg);
+  }
+
+  60% {
+    transform: translateY(1.5px) rotate(0);
+  }
+
+  75% {
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
+@keyframes shutter {
+  0%,
+  36%,
+  71%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  45%,
+  61% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes letter {
+  0% {
+    transform: translate(89px, -12px);
+  }
+
+  14%,
+  46% {
+    transform: translate(89px, 42px);
+  }
+
+  52% {
+    transform: translate(93px, 20px);
+  }
+
+  57%,
+  71% {
+    transform: translate(96px, 28.6px);
+    opacity: 1;
+  }
+
+  71.1%,
+  100% {
+    transform: translate(96px, 28.6px);
+    opacity: 0;
+  }
+}
+
+@keyframes speed {
+  0%,
+  77% {
+    opacity: 0;
+  }
+
+  83%,
+  100% {
+    opacity: 0.5;
+  }
+}

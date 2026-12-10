@@ -136,7 +136,7 @@ function ProjectTile({ project, index, featured, onOpen }: ProjectTileProps) {
 
   return (
     <motion.li
-      className={featured ? styles.itemFeatured : styles.item}
+      className={featured ? styles.itemFeatured : undefined}
       initial={reduced ? false : { opacity: 0, y: 60, rotateX: 12 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, margin: "-80px" }}

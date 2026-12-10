@@ -11,7 +11,7 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 import styles from "./Profile.module.css";
 
 const FACTS: { label: string; value: string }[] = [
-  { label: "Role", value: "Web Developer at Sparcks Inc." },
+  { label: "Role", value: "Web Developer & AI Solutions Strategist at Sparcks Inc." },
   {
     label: "I build",
     value: "Web apps, iOS & Android apps, AI pipelines and internal tools",

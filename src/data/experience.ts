@@ -39,8 +39,8 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     company: "Sparcks Inc.",
-    role: "Web Developer",
-    date: "May 2025 - Present",
+    role: "Web Developer & AI Solutions Strategist",
+    date: "Jan 2026 - Present",
     location: "Toronto, ON",
     bullets: [
       "Design, write, test and maintain web applications for the company's **enterprise learning platform** using React, Next.js and TypeScript",
