@@ -12,6 +12,7 @@ import clsx from "clsx";
 import styles from "./Nav.module.css";
 
 const links = [
+  { id: "story", href: "/#story", label: "Story" },
   { id: "profile", href: "/#profile", label: "Profile", isSecondary: true },
   { id: "experience", href: "/#experience", label: "Experience", isSecondary: true },
   { id: "work", href: "/#work", label: "Work" },
@@ -31,9 +32,8 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["profile", "experience", "work", "skills", "contact"];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
+    const sections = links
+      .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 

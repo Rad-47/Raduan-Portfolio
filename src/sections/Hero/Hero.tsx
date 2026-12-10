@@ -18,6 +18,7 @@ import { CountUp } from "@/components/CountUp/CountUp";
 import { HeroVideo } from "@/components/HeroVideo/HeroVideo";
 import { heroStats } from "@/data/education";
 import { EASE_OUT_EXPO } from "@/lib/motion";
+import { StoryHook } from "./StoryHook";
 import styles from "./Hero.module.css";
 
 const WORD_STAGGER = 0.07;
@@ -134,6 +135,8 @@ export function Hero() {
             </motion.div>
           </div>
         </motion.div>
+
+        <StoryHook />
       </motion.div>
 
       <motion.dl

@@ -20,9 +20,9 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Story />
         <MarqueeDivider />
         <Profile />
-        <Story />
         <Experience />
         <Projects />
         <Skills />

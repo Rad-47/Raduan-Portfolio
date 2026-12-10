@@ -141,12 +141,15 @@
     0 0 0 4px var(--accent);
 }
 
+@media (max-width: 860px) {
+  .email {
+    display: none;
+  }
+}
+
 @media (max-width: 700px) {
   .inner {
     gap: var(--space-3);
-  }
-  .email {
-    display: none;
   }
   .link {
     padding: 8px 10px;

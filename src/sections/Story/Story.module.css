@@ -16,7 +16,7 @@
     (100svh - var(--header-height) - 32px - var(--strip)) * 16 / 9
   );
   --h: calc(var(--w) * 9 / 16 + var(--strip));
-  height: calc(var(--h) + 430svh);
+  height: calc(var(--h) + 290svh);
 }
 
 .frame {
